@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D' Dogs</title>
+
+    <link rel="stylesheet" href="./assets/css/index.css">
+    <link rel="stylesheet" href="./assets/css/responsive.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+    
+    <style>
+        /* Estilos da barra de busca */
+        .search-container {
+            background-color: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            max-width: 900px;
+            width: 90%;
+            margin: 0 auto 60px;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .input-wrapper {
+            position: relative;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            background-color: #f0f0f0;
+            border-radius: 8px;
+            padding: 14px 16px;
+        }
+
+        .input-wrapper svg {
+            width: 20px;
+            height: 20px;
+            color: #666;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .input-wrapper input {
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 15px;
+            color: #333;
+            width: 100%;
+        }
+
+        .input-wrapper input::placeholder {
+            color: #666;
+        }
+
+        .location-btn {
+            display: flex;
+            align-items: center;
+            background-color: #f0f0f0;
+            border: none;
+            border-radius: 8px;
+            padding: 14px 20px;
+            font-size: 15px;
+            color: #333;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 0.2s;
+        }
+
+        .location-btn:hover {
+            background-color: #e5e5e5;
+        }
+
+        .location-btn svg {
+            width: 20px;
+            height: 20px;
+            margin-right: 8px;
+            color: #666;
+        }
+
+        .search-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #ff7a3d;
+            border: none;
+            border-radius: 8px;
+            padding: 14px 28px;
+            font-size: 15px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 0.2s;
+        }
+
+        .search-btn:hover {
+            background-color: #ff6624;
+        }
+
+        .search-btn svg {
+            width: 18px;
+            height: 18px;
+            margin-right: 8px;
+        }
+
+        .location-result,
+        .error-message {
+            padding: 12px 16px;
+            border-radius: 8px;
+            text-align: center;
+            animation: slideIn 0.3s ease-in-out;
+        }
+
+        .location-result.show {
+            display: block !important;
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+        }
+
+        .error-message.show {
+            display: block !important;
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Estilos da seção Como Funciona */
+        .como-funciona-section {
+            padding: 80px 20px;
+            text-align: center;
+            background-color: #f5f5f0;
+        }
+
+        .como-funciona-title {
+            margin-bottom: 20px;
+        }
+
+        .como-funciona-title h1 {
+            font-size: 48px;
+            font-weight: 600;
+            color: #2c2c2c;
+        }
+
+        .como-funciona-description {
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+
+        .como-funciona-description p {
+            font-size: 18px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 280px;
+            max-width: 350px;
+        }
+
+        .step-icon-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 25px;
+        }
+
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background-color: #f4e8dc;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .step-icon svg {
+            width: 40px;
+            height: 40px;
+            stroke: #e87722;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .step-number {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            width: 32px;
+            height: 32px;
+            background-color: #e87722;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .step-title {
+            margin-bottom: 15px;
+        }
+
+        .step-title h3 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #2c2c2c;
+        }
+
+        .step-description p {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* Estilos da seção de cachorros */
+        .dogs-section {
+            padding: 60px 20px 80px;
+            background-color: #f5f5f0;
+        }
+
+        .dogs-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .dogs-title h2 {
+            font-size: 36px;
+            font-weight: 600;
+            color: #2c2c2c;
+            margin-bottom: 10px;
+        }
+
+        .dogs-title p {
+            font-size: 18px;
+            color: #666;
+        }
+
+        .dogs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .dog-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .dog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .dog-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .dog-content {
+            padding: 20px;
+        }
+
+        .dog-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .dog-name {
+            font-size: 1.8em;
+            color: #2c2c2c;
+            font-weight: 600;
+        }
+
+        .dog-gender {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .gender-macho {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .gender-femea {
+            background: #ec4899;
+            color: white;
+        }
+
+        .dog-breed {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        .dog-info {
+            display: flex;
+            gap: 15px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        .info-badge {
+            padding: 5px 12px;
+            background: #f3f4f6;
+            border-radius: 20px;
+            font-size: 0.9em;
+            color: #555;
+        }
+
+        .dog-description {
+            color: #666;
+            line-height: 1.6;
+            margin: 15px 0;
+        }
+
+        .dog-features {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        .feature {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+
+        .feature-yes {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .feature-no {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .dog-location {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #666;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .distance {
+            margin-left: auto;
+            color: #e87722;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .search-form {
+                flex-direction: column;
+            }
+
+            .input-wrapper,
+            .location-btn,
+            .search-btn {
+                width: 100%;
+            }
+
+            .dogs-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .como-funciona-title h1 {
+                font-size: 36px;
+            }
+
+            .dogs-title h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-logo">
+            <a href="index.html">
+                <img width="100px" src="./assets/img/logoc2.png" alt="">
+            </a>
+        </div>
+        <div class="header-div2">
+            <a href="https://www.indaiatuba.sp.gov.br/">
+                <img width="250px" src="./assets/img/inda.png" alt="">
+            </a>
+        </div>
+
+        <div class="header-links">
+            <a class="btn btn-secondary" href="index.html">Home</a>
+            <a class="btn btn-secondary" href="#proposta">Mais Informações</a>
+            <a class="btn btn-secondary" href="cachorros.html">Cachorros</a>
+            <a class="btn btn-success" href="about.html">About</a>
+        </div>
+        <div class="header-menu-h">
+            <input onclick="active()" type="checkbox" class="menu-h" id="menu-h">
+
+            <label for="menu-h">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+        </div>
+    </header>
+
+    <main>
+        <section class="main-main">
+            <div class="opacy">
+                <div class="main-img1">
+                    <img width="500px" src="./assets/img/logoc1.png" alt="">
+                </div>
+                <div class="main-txt1">
+                    <h1>Encontre seu melhor amigo pertinho de você.</h1>
+                </div>
+            </div>
+       
+        <section class="como-funciona-section">
+            <div class="como-funciona-title">
+                <h1>Como funciona</h1>
+            </div>
+            
+            <div class="como-funciona-description">
+                <p>Adotar um pet nunca foi tão fácil. Em apenas 3 passos simples, você pode mudar a vida de um amiguinho para sempre.</p>
+            </div>
+
+            <!-- Barra de Busca -->
+            <div class="search-container">
+                <form id="searchForm" class="search-form">
+                    <!-- Input de CEP/Endereço -->
+                    <div class="input-wrapper">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                        <input id="locationInput" type="text" placeholder="Digite seu CEP ou endereço...">
+                    </div>
+
+                    <!-- Botão Usar Localização -->
+                    <button id="useLocationBtn" type="button" class="location-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                        <span id="locationBtnText">Usar minha localização</span>
+                    </button>
+
+                    <!-- Botão Buscar -->
+                    <button id="searchBtn" type="submit" class="search-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                        Buscar
+                    </button>
+                </form>
+
+                <div id="locationResult" class="location-result" style="display: none; color: #27ae60; margin-top: 15px; font-size: 16px;"></div>
+                <div id="errorMessage" class="error-message" style="display: none; color: #e74c3c; margin-top: 15px; font-size: 16px;"></div>
+            </div>
+
+            <div class="steps-container">
+
+                <div class="step">
+                    <div class="step-icon-wrapper">
+                        <div class="step-icon">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+                        </div>
+                        <div class="step-number">1</div>
+                    </div>
+                    <div class="step-title">
+                        <h3>Busque</h3>
+                    </div>
+                    <div class="step-description">
+                        <p>Use sua localização ou CEP para encontrar pets disponíveis perto de você.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-icon-wrapper">
+                        <div class="step-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                            </svg>
+                        </div>
+                        <div class="step-number">2</div>
+                    </div>
+                    <div class="step-title">
+                        <h3>Conecte-se</h3>
+                    </div>
+                    <div class="step-description">
+                        <p>Conheça a história de cada pet e entre em contato com o responsável.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-icon-wrapper">
+                        <div class="step-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                            </svg>
+                        </div>
+                        <div class="step-number">3</div>
+                    </div>
+                    <div class="step-title">
+                        <h3>Adote</h3>
+                    </div>
+                    <div class="step-description">
+                        <p>Complete o processo de adoção e dê um lar cheio de amor ao seu novo amigo.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Cachorros Disponíveis -->
+        <section class="dogs-section">
+            <div class="dogs-title">
+                <h2>🐾 Cachorros Disponíveis para Adoção</h2>
+                <p>Conheça nossos amiguinhos que estão esperando por um lar cheio de amor</p>
+            </div>
+            
+            <div class="dogs-grid" id="dogsGrid"></div>
+        </section>
+    </main>
+    <div>
+
+      
+    <script>
+        // Dados dos cachorros
+        const dogs = [
+            {
+                id: "1",
+                name: "Thor",
+                breed: "Golden Retriever",
+                age: "2 anos",
+                size: "grande",
+                gender: "macho",
+                distance: 2.5,
+                image: "https://images.unsplash.com/photo-1552053831-71594a27632d?w=500&h=500&fit=crop",
+                description: "Thor é um golden super carinhoso e brincalhão. Adora crianças e outros animais.",
+                vaccinated: true,
+                neutered: true,
+                goodWithKids: true,
+                goodWithPets: true,
+                location: { city: "São Paulo", state: "SP", lat: -23.5505, lng: -46.6333 },
+            },
+            {
+                id: "2",
+                name: "Luna",
+                breed: "Vira-lata",
+                age: "1 ano",
+                size: "medio",
+                gender: "femea",
+                distance: 3.8,
+                image: "https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=500&h=500&fit=crop",
+                description: "Luna é doce e tranquila. Perfeita para apartamentos.",
+                vaccinated: true,
+                neutered: true,
+                goodWithKids: true,
+                goodWithPets: true,
+                location: { city: "São Paulo", state: "SP", lat: -23.5605, lng: -46.6433 },
+            },
+            {
+                id: "3",
+                name: "Bob",
+                breed: "Beagle",
+                age: "3 anos",
+                size: "medio",
+                gender: "macho",
+                distance: 5.2,
+                image: "https://images.unsplash.com/photo-1505628346881-b72b27e84530?w=500&h=500&fit=crop",
+                description: "Bob é cheio de energia e adora passeios longos. Muito leal!",
+                vaccinated: true,
+                neutered: false,
+                goodWithKids: true,
+                goodWithPets: false,
+                location: { city: "Guarulhos", state: "SP", lat: -23.4548, lng: -46.5333 },
+            },
+            {
+                id: "4",
+                name: "Mel",
+                breed: "Poodle",
+                age: "4 anos",
+                size: "pequeno",
+                gender: "femea",
+                distance: 1.2,
+                image: "https://images.unsplash.com/photo-1594149929911-78975a43d4f5?w=500&h=500&fit=crop",
+                description: "Mel é uma poodle muito inteligente e carinhosa. Ideal para famílias.",
+                vaccinated: true,
+                neutered: true,
+                goodWithKids: true,
+                goodWithPets: true,
+                location: { city: "São Paulo", state: "SP", lat: -23.5405, lng: -46.6233 },
+            },
+            {
+                id: "5",
+                name: "Rex",
+                breed: "Pastor Alemão",
+                age: "5 anos",
+                size: "grande",
+                gender: "macho",
+                distance: 7.1,
+                image: "https://images.unsplash.com/photo-1589941013453-ec89f33b5e95?w=500&h=500&fit=crop",
+                description: "Rex é protetor e muito leal. Precisa de espaço para correr.",
+                vaccinated: true,
+                neutered: true,
+                goodWithKids: true,
+                goodWithPets: false,
+                location: { city: "Osasco", state: "SP", lat: -23.5326, lng: -46.7917 },
+            },
+            {
+                id: "6",
+                name: "Pipoca",
+                breed: "Shih Tzu",
+                age: "6 meses",
+                size: "pequeno",
+                gender: "femea",
+                distance: 4.3,
+                image: "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=500&h=500&fit=crop",
+                description: "Pipoca é uma filhote muito fofa e brincalhona!",
+                vaccinated: true,
+                neutered: false,
+                goodWithKids: true,
+                goodWithPets: true,
+                location: { city: "Santo André", state: "SP", lat: -23.6638, lng: -46.5322 },
+            },
+        ];
+
+        // Função para renderizar os cachorros
+        function renderDogs() {
+            const grid = document.getElementById('dogsGrid');
+            
+            dogs.forEach(dog => {
+                const card = document.createElement('div');
+                card.className = 'dog-card';
+                card.innerHTML = `
+                    <img src="${dog.image}" alt="${dog.name}" class="dog-image">
+                    <div class="dog-content">
+                        <div class="dog-header">
+                            <h2 class="dog-name">${dog.name}</h2>
+                            <span class="dog-gender gender-${dog.gender}">${dog.gender === 'macho' ? '♂ Macho' : '♀ Fêmea'}</span>
+                        </div>
+                        <p class="dog-breed">${dog.breed}</p>
+                        <div class="dog-info">
+                            <span class="info-badge">📅 ${dog.age}</span>
+                            <span class="info-badge">📏 ${dog.size.charAt(0).toUpperCase() + dog.size.slice(1)}</span>
+                        </div>
+                        <p class="dog-description">${dog.description}</p>
+                        <div class="dog-features">
+                            <span class="feature ${dog.vaccinated ? 'feature-yes' : 'feature-no'}">
+                                ${dog.vaccinated ? '✓' : '✗'} Vacinado
+                            </span>
+                            <span class="feature ${dog.neutered ? 'feature-yes' : 'feature-no'}">
+                                ${dog.neutered ? '✓' : '✗'} Castrado
+                            </span>
+                            <span class="feature ${dog.goodWithKids ? 'feature-yes' : 'feature-no'}">
+                                ${dog.goodWithKids ? '✓' : '✗'} Bom com crianças
+                            </span>
+                            <span class="feature ${dog.goodWithPets ? 'feature-yes' : 'feature-no'}">
+                                ${dog.goodWithPets ? '✓' : '✗'} Bom com pets
+                            </span>
+                        </div>
+                        <div class="dog-location">
+                            <span>📍 ${dog.location.city}, ${dog.location.state}</span>
+                            <span class="distance">${dog.distance} km</span>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Renderizar cachorros quando a página carregar
+        renderDogs();
+    </script>
+    <script src="./assets/js/index.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>
+</body>
+</html>

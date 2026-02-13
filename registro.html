@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar um Pet - AdotaPatas</title>
+    <link rel="stylesheet" href="./assets/css/registro.css">
+    <link rel="stylesheet" href="./assets/css/registro.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="assets\img\logoc2.png" alt="adota patas logo">
+            </div>
+            <button class="btn-voltar">
+                <i class="fas fa-arrow-left"></i>
+                Voltar
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="page-title">
+            <h1>Cadastrar um Pet <i class="fas fa-paw"></i></h1>
+            <p>Preencha as informações do pet que você deseja doar</p>
+        </div>
+
+        <div class="form-container">
+            <form id="petForm">
+                <!-- Nome e Raça -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nome">Nome do pet *</label>
+                        <input type="text" id="nome" name="nome" placeholder="Ex: Thor" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="raca">Raça</label>
+                        <input type="text" id="raca" name="raca" placeholder="Ex: Golden Retriever">
+                    </div>
+                </div>
+
+                <!-- Idade e Cidade -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="idade">Idade *</label>
+                        <input type="text" id="idade" name="idade" placeholder="Ex: 2 anos" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cidade">Cidade *</label>
+                        <input type="text" id="cidade" name="cidade" placeholder="Ex: São Paulo" required>
+                    </div>
+                </div>
+
+                <!-- Estado -->
+                <div class="form-group">
+                    <label for="estado">Estado</label>
+                    <select id="estado" name="estado">
+                        <option value="SP">SP</option>
+                        <option value="RJ">RJ</option>
+                        <option value="MG">MG</option>
+                        <option value="ES">ES</option>
+                        <option value="BA">BA</option>
+                        <option value="RS">RS</option>
+                        <option value="PR">PR</option>
+                        <option value="SC">SC</option>
+                        <option value="GO">GO</option>
+                        <option value="DF">DF</option>
+                        <option value="AM">AM</option>
+                        <option value="PA">PA</option>
+                        <option value="CE">CE</option>
+                        <option value="PE">PE</option>
+                        <option value="MA">MA</option>
+                        <option value="MT">MT</option>
+                        <option value="MS">MS</option>
+                        <option value="RO">RO</option>
+                        <option value="AC">AC</option>
+                        <option value="RR">RR</option>
+                        <option value="AP">AP</option>
+                        <option value="TO">TO</option>
+                        <option value="AL">AL</option>
+                        <option value="PB">PB</option>
+                        <option value="RN">RN</option>
+                        <option value="PI">PI</option>
+                        <option value="SE">SE</option>
+                    </select>
+                </div>
+
+                <!-- Porte -->
+                <div class="form-group">
+                    <label>Porte *</label>
+                    <div class="size-options">
+                        <div class="size-card" data-value="pequeno">
+                            <div class="size-icon">
+                                <i class="fas fa-dog"></i>
+                            </div>
+                            <span>Pequeno</span>
+                            <input type="radio" name="porte" value="pequeno" required>
+                        </div>
+                        <div class="size-card" data-value="medio">
+                            <div class="size-icon size-icon-medium">
+                                <i class="fas fa-dog"></i>
+                            </div>
+                            <span>Médio</span>
+                            <input type="radio" name="porte" value="medio" required>
+                        </div>
+                        <div class="size-card" data-value="grande">
+                            <div class="size-icon size-icon-large">
+                                <i class="fas fa-dog"></i>
+                            </div>
+                            <span>Grande</span>
+                            <input type="radio" name="porte" value="grande" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gênero -->
+                <div class="form-group">
+                    <label>Gênero *</label>
+                    <div class="gender-options">
+                        <div class="gender-card" data-value="macho">
+                            <i class="fas fa-mars"></i>
+                            <span>Macho</span>
+                            <input type="radio" name="genero" value="macho" required>
+                        </div>
+                        <div class="gender-card" data-value="femea">
+                            <i class="fas fa-venus"></i>
+                            <span>Fêmea</span>
+                            <input type="radio" name="genero" value="femea" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- URL da Foto -->
+                <div class="form-group">
+                    <label for="fotoUrl">URL da foto do pet</label>
+                    <input type="url" id="fotoUrl" name="fotoUrl" placeholder="https://exemplo.com/foto.jpg">
+                    <small class="field-help">Cole o link de uma foto do pet</small>
+                </div>
+
+                <!-- Descrição -->
+                <div class="form-group">
+                    <label for="descricao">Descrição</label>
+                    <textarea id="descricao" name="descricao" rows="4" placeholder="Conte um pouco sobre o pet: personalidade, hábitos, necessidades especiais..."></textarea>
+                </div>
+
+                <!-- Características -->
+                <div class="form-group">
+                    <label>Características</label>
+                    <div class="characteristics-grid">
+                        <div class="checkbox-card">
+                            <input type="checkbox" id="vacinado" name="caracteristicas" value="vacinado">
+                            <label for="vacinado">
+                                <i class="fas fa-syringe"></i>
+                                <span>Vacinado</span>
+                            </label>
+                        </div>
+                        <div class="checkbox-card">
+                            <input type="checkbox" id="castrado" name="caracteristicas" value="castrado">
+                            <label for="castrado">
+                                <i class="fas fa-heart"></i>
+                                <span>Castrado</span>
+                            </label>
+                        </div>
+                        <div class="checkbox-card">
+                            <input type="checkbox" id="criancas" name="caracteristicas" value="criancas">
+                            <label for="criancas">
+                                <i class="fas fa-child"></i>
+                                <span>Bom com crianças</span>
+                            </label>
+                        </div>
+                        <div class="checkbox-card">
+                            <input type="checkbox" id="outrosPets" name="caracteristicas" value="outrosPets">
+                            <label for="outrosPets">
+                                <i class="fas fa-paw"></i>
+                                <span>Bom com outros pets</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botão Submit -->
+                <button type="submit" class="btn-submit">
+                    <i class="far fa-heart"></i>
+                    Entrar para cadastrar
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <script src="petperto.js"></script>
+</body>
+</html>
